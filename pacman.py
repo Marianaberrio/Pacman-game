@@ -5,13 +5,21 @@ pygame.init()
 
 # Game window dimensions
 WIDTH, HEIGHT = 600, 600
-ROWS, COLS = 23, 23
 BLACK = (0, 0, 0)
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Pacman")
-wall1 = Wall(100, 100, 200, "horizontal")
-wall2 = Wall(300, 150, 120, "vertical")
+
+board = Board()
+#bordes
+board.add_wall(1,1,23,1)
+board.add_wall(1,1,1,23)
+board.add_wall(23,1,23,23)
+board.add_wall(1,23,23,23)
+
+
+
+
 
 running = True
 
@@ -22,8 +30,7 @@ while running:
 
     screen.fill(BLACK)
 
-    wall1.draw(screen)
-    wall2.draw(screen)
+    board.draw(screen)
 
     pygame.display.update()
 
